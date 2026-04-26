@@ -1,0 +1,72 @@
+<ion-content fullscreen>
+  <div class="form-wrapper">
+
+    <div class="header-section">
+      <div class="header-content">
+        <span class="badge">Finanzas Personales</span>
+        <h1>{{ titulo }}</h1>
+        <div class="section-header">
+          <ion-label>Registra tus consumos diarios</ion-label>
+          <div class="line"></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card-fondo-extra" *ngIf="idExtra">
+      <div class="fondo-content">
+        <div class="textos">
+          <p>Pagando con Extra:</p>
+          <h3>{{ nombreExtra }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="formularioGasto">
+      <div class="card-formulario">
+        <ion-item lines="none" class="input-item">
+          <ion-icon name="text-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Tienda</ion-label>
+          <ion-input type="text" formControlName="nombre" placeholder="Ej: Game"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="input-item">
+          <ion-icon name="cash-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Importe (€)</ion-label>
+          <ion-input type="number" formControlName="valor" placeholder="0.00"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="input-item">
+          <ion-icon name="pricetag-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Categoría</ion-label>
+          <ion-select formControlName="tipo" interface="popover" placeholder="Selecciona categoría">
+            <ion-select-option value="Restaurantes">🍴 Restaurantes</ion-select-option>
+            <ion-select-option value="Comida"> 🛒 Comida</ion-select-option>
+            <ion-select-option value="Gasolina"> ⛽ Gasolina</ion-select-option>
+            <ion-select-option value="Frikeo"> 🤓 Frikeo</ion-select-option>
+            <ion-select-option value="Gamer"> 🕹️ Gamer</ion-select-option>
+            <ion-select-option value="Otros"> 📦 Otros</ion-select-option>
+            <ion-select-option value="Imprevistos"> 🔧 Imprevistos</ion-select-option>
+            <ion-select-option value="Regalos"> 🎁 Regalos</ion-select-option>
+            <ion-select-option value="Viajes"> 🛩️ Viajes</ion-select-option>
+            <ion-select-option value="Extra"> ⭐​ Extra</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="input-item">
+          <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Nota Compra</ion-label>
+          <ion-textarea formControlName="comentario" rows="3" placeholder="Articulos comprados"></ion-textarea>
+        </ion-item>
+      </div>
+      
+      <div class="button-section">
+        <ion-button type="button" expand="block" (click)="aniadirGasto()" class="btn-main">
+          <ion-icon slot="start" [name]="esEdicion ? 'save-outline' : 'add-circle-outline'"></ion-icon>
+          {{ textoBoton }}
+        </ion-button>
+      </div>
+    </form>
+
+  </div>
+</ion-content>

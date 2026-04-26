@@ -1,0 +1,289 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+.cards-container {
+  padding-bottom: 90px;
+}
+
+/* --- TARJETA (GIFT CARD) --- */
+.gift-card {
+  background: #1a1f2c;
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-top: 5px solid;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &.ki-bajo {
+    border-top-width: 8px;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+  }
+
+  &.ki-critico {
+    border-top-color: #eb445a !important;
+    animation: vibracionSuave 0.3s infinite;
+    background: linear-gradient(180deg, #1a1f2c 0%, #2c1a1a 100%);
+
+    h2,
+    .current {
+      color: #eb445a !important;
+    }
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+
+    h2 {
+      margin: 0;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .date {
+      color: #64748b;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .balance-info {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    .current {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .total {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  }
+
+  .progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+
+    .progress-bg {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+    }
+
+    .percent {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 700;
+      min-width: 30px;
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 10px;
+    margin-top: 5px;
+
+    ion-button {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+  }
+}
+
+/* --- DESPLEGABLE DE MOVIMIENTOS --- */
+.detalles-desplegable {
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  animation: fadeInDown 0.3s ease-out;
+
+  .movimiento-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .mov-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px; // Separación entre nombre y fecha
+
+      .mov-nombre {
+        color: #f1f5f9;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .mov-fecha {
+        color: #64748b;
+        font-size: 0.7rem;
+      }
+    }
+
+    .mov-acciones {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+
+      .mov-valor {
+        color: #eb445a;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-right: 8px;
+      }
+
+      ion-button {
+        --padding-start: 5px;
+        --padding-end: 5px;
+        height: 28px;
+        margin: 0;
+        --color: #94a3b8; // Color neutro para editar por defecto
+
+        &[color="primary"] {
+          --color: #3880ff;
+        }
+
+        &[color="danger"] {
+          --color: #eb445a;
+        }
+
+        ion-icon {
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+
+  .sin-movimientos {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.8rem;
+    padding: 15px 0;
+  }
+}
+
+/* --- BOTÓN AÑADIR (DRAGON BALL) --- */
+ion-fab-button.db-ball {
+  --background: radial-gradient(circle at 30% 30%, #ffd700 0%, #ff8c00 50%, #e67e22 100%);
+  --background-activated: #ff8c00;
+  --color: #e74c3c;
+  --box-shadow: 0 0 15px rgba(255, 140, 0, 0.4);
+  --border-radius: 50%;
+  overflow: visible;
+  padding: 5px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: #ff8c00;
+    z-index: -1;
+    animation: kiRespiracionConstante 2.5s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    content: '★ ★\A★ ★';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%);
+    color: #e74c3c;
+    font-size: 9px; // Un poco más pequeñas para que no saturen el centro
+    font-weight: 900;
+    text-align: center;
+    white-space: pre;
+    line-height: 1; // Ajustado para que las estrellas no se separen tanto
+    filter: drop-shadow(0 0 1px rgba(231, 76, 60, 0.5));
+  }
+
+  ion-icon {
+    display: none;
+  }
+}
+
+/* --- ANIMACIONES --- */
+@keyframes kiRespiracionConstante {
+  0% {
+    transform: scale(1);
+    opacity: 0.15;
+    box-shadow: 0 0 5px #ff8c00;
+  }
+
+  100% {
+    transform: scale(1.15);
+    opacity: 0.25;
+    box-shadow: 0 0 25px #f9a33a;
+  }
+}
+
+@keyframes vibracionSuave {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(0.5px);
+  }
+
+  75% {
+    transform: translateX(-0.5px);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- EMPTY STATE --- */
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  color: #64748b;
+
+  ion-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    opacity: 0.15;
+  }
+}

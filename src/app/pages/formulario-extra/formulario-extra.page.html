@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Nueva Tarjeta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()" color="medium">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-item">
+    <ion-label>Nombre Tarjeta</ion-label>
+    <ion-item lines="none" class="custom-input">
+      <ion-input [(ngModel)]="nombre" placeholder="Ej: Premio"></ion-input>
+    </ion-item>
+  </div>
+
+  <div class="form-item">
+    <ion-label>Importe Inicial</ion-label>
+    <ion-item lines="none" class="custom-input">
+      <ion-input [(ngModel)]="saldo" type="number" placeholder="0.00"></ion-input>
+      <ion-text slot="end">€</ion-text>
+    </ion-item>
+  </div>
+
+  <div class="form-item">
+    <ion-label>Color de la Tarjeta</ion-label>
+    <div class="color-grid">
+      <div *ngFor="let c of listaColores" 
+           [style.background]="c"
+           class="color-dot"
+           [class.active]="colorSeleccionado === c"
+           (click)="colorSeleccionado = c">
+      </div>
+    </div>
+  </div>
+
+  <ion-button expand="block" (click)="guardar()" [disabled]="!nombre || !saldo" class="btn-guardar">
+    Crear Tarjeta
+  </ion-button>
+</ion-content>

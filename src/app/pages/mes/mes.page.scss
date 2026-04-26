@@ -1,0 +1,419 @@
+.chart-container {
+  margin: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  .chart-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    .chart-types {
+      display: flex;
+      justify-content: space-around;
+
+      ion-icon {
+        font-size: 20px;
+        color: #4facfe;
+      }
+    }
+  }
+
+  .main-chart {
+    height: 250px;
+    width: 100%;
+  }
+}
+
+// Acordeón y Listado
+.category-accordion {
+  background: transparent !important;
+  margin-bottom: 5px;
+
+  ion-item {
+    --background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    margin: 5px 15px;
+  }
+}
+
+
+.mission-selector {
+  position: relative;
+  margin-right: 15px;
+  background: #1a1a1a; // Fondo negro puro
+  border-left: 3px solid #4facfe; // Pestaña de color
+  padding: 5px 10px;
+  width: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 85% 100%, 0 100%); // Esquina cortada tipo RPG
+
+  .top-tag {
+    font-family:fantasy;
+    font-size: 12px;
+    color: #55a9f2;
+    letter-spacing: 2px;
+  }
+
+  .selector-body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    ion-icon {
+      color: #fff;
+      font-size: 16px;
+      animation: rotate-slow 10s linear infinite;
+    }
+  }
+
+  .bottom-line {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40%;
+    height: 1px;
+    background: #4facfe;
+  }
+}
+
+.frike-select {
+  --placeholder-color: #fff;
+  --placeholder-opacity: 1;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #fff;
+
+  &::part(icon) {
+    display: none; // Quitamos la flecha típica, usamos el diseño de la caja
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+.cumulo-container {
+  position: relative;
+  margin: 15px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  // El contenido principal
+  .cumulo-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .left-section {
+    display: flex;
+    flex-direction: column;
+
+    ion-icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .label {
+      font-family: fantasy;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+    }
+  }
+
+  .value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 0 0 currentColor;
+
+    small {
+      font-size: 14px;
+      margin-left: 4px;
+    }
+  }
+
+  // Barra de estado tipo "Carga de Energía"
+  .status-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+
+    .fill {
+      width: 100%; // Siempre llena, lo que cambia es el color
+      height: 100%;
+      border-radius: 2px;
+      box-shadow: 0 0 2px currentColor;
+    }
+  }
+
+  // COLORES DINÁMICOS
+  &.pos {
+    color: #39985f;
+    border-left: 4px solid #39985f;
+
+    .fill {
+      background: #39985f;
+    }
+
+    ion-icon {
+      color: #39985f;
+    }
+  }
+
+  &.neg {
+    color: #eb445a;
+    border-left: 4px solid #eb445a;
+    animation: critical-pulse 2s infinite;
+
+    .fill {
+      background: #eb445a;
+    }
+
+    ion-icon {
+      color: #eb445a;
+    }
+  }
+}
+
+@keyframes critical-pulse {
+  0% {
+    box-shadow: inset 0 0 0px rgba(235, 68, 90, 0);
+  }
+
+  50% {
+    box-shadow: inset 0 0 15px rgba(235, 68, 90, 0.2);
+  }
+
+  100% {
+    box-shadow: inset 0 0 0px rgba(235, 68, 90, 0);
+  }
+}
+
+
+.custom-accordion {
+  margin: 10px 15px;
+
+  .category-accordion {
+    margin-bottom: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+
+    &.accordion-expanded {
+      border-color: rgba(79, 172, 254, 0.4);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  }
+}
+
+.category-header {
+  --background: transparent;
+  --padding-start: 10px;
+  
+  .icon-frame {
+    width: 38px;
+    height: 38px;
+    background: rgba(79, 172, 254, 0.1);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    
+    ion-icon { color: #4facfe; font-size: 20px; }
+  }
+
+  .cat-name {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cat-count {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'monospace';
+  }
+
+  .cat-total {
+    font-family: 'Orbitron', sans-serif;
+    color: #4facfe;
+    font-weight: 700;
+    font-size: 14px;
+  }
+}
+
+.accordion-content-wrapper {
+  padding: 5px 10px 10px 10px;
+}
+
+.payment-item {
+  display: flex;
+  background: rgba(255, 255, 255, 0.02); // Más sutil
+  margin-bottom: 10px; // Más espacio entre pagos
+  border-radius: 12px;
+  padding: 12px 16px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+
+  .payment-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    
+    .payment-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #e0e0e0;
+    }
+    .payment-date {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  .price-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; // Alinea precio y botones a la derecha
+    gap: 2px;
+
+    .payment-amount {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .payment-actions {
+    margin-right: -8px; // Ajuste para que los iconos no se vean desplazados
+    ion-button {
+      --padding-start: 4px;
+      --padding-end: 4px;
+      height: 24px;
+      margin: 0;
+      opacity: 0.6; // Menos peso visual si no se tocan
+      &:hover { opacity: 1; }
+    }
+    .btn-edit { --color: #4facfe; }
+    .btn-delete { --color: #eb445a; }
+  }
+}
+
+
+
+
+
+
+.mission-dashboard {
+  margin: 16px;
+  padding: 12px;
+  background: rgba(var(--ion-color-light-rgb), 0.4);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  .dashboard-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .top-tag {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ion-color-medium);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .selector-part {
+    flex: 1.2;
+    .selector-body {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      ion-icon { font-size: 1.4rem; color: var(--ion-color-primary); }
+    }
+  }
+
+  .v-divider {
+    width: 1px;
+    height: 35px;
+    background: rgba(var(--ion-color-medium-rgb), 0.2);
+    margin: 0 15px;
+  }
+
+  .reserve-part {
+    flex: 1;
+    text-align: right;
+    
+    .reserve-body {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      
+      .value {
+        font-size: 1.2rem;
+        font-weight: 800;
+        font-family: 'Courier New', monospace; // Toque hacker/frike
+      }
+      
+      ion-icon { font-size: 1.2rem; }
+    }
+
+    &.pos { color: var(--ion-color-success); }
+    &.neg { color: var(--ion-color-danger); }
+  }
+
+  .bottom-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--ion-color-primary), transparent);
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+.frike-select {
+  --padding-start: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+}

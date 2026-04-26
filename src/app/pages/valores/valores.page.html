@@ -1,0 +1,164 @@
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+
+    <form [formGroup]="authForm">
+      <div class="setup-card">
+        <div class="section-header">
+          <ion-icon name="today-outline"></ion-icon>
+          <ion-label>Ingresos Principales</ion-label>
+          <div class="line"></div>
+        </div>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="8">
+              <ion-item lines="none" class="input-item">
+                <ion-label position="stacked">Sueldo Mensual</ion-label>
+                <ion-input type="number" formControlName="sueldoMensual" placeholder="0.00 €"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="4">
+              <ion-item lines="none" class="input-item">
+                <ion-label position="stacked">Meses</ion-label>
+                <ion-input type="number" formControlName="mesesRestantes" placeholder="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="8">
+              <ion-item lines="none" class="input-item">
+                <ion-label position="stacked">Pagas Extra (Importe)</ion-label>
+                <ion-input type="number" formControlName="pagasExtraCantidad" placeholder="0.00 €"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="4">
+              <ion-item lines="none" class="input-item">
+                <ion-label position="stacked">Cant.</ion-label>
+                <ion-input type="number" formControlName="pagasExtraNumero" placeholder="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <div class="flex-header">
+        <div class="section-header">
+          <ion-icon name="today-outline"></ion-icon>
+          <ion-label>Gastos Fijos</ion-label>
+          <div class="line"></div>
+        </div>
+        <ion-button class="add-icon" (click)="aniadirPagoFijo()" fill="clear" size="small">
+          <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div formArrayName="pagosFijos">
+        <div *ngFor="let pago of getPagosFijosArray.controls; let i=index" [formGroupName]="i" class="pago-fijo-row">
+          <ion-item lines="none" class="input-item small-input">
+            <ion-input type="text" formControlName="nombre" placeholder="Ej: nombre"></ion-input>
+          </ion-item>
+          <ion-item lines="none" class="input-item small-input">
+            <ion-input type="number" formControlName="valor" placeholder="0 €"></ion-input>
+          </ion-item>
+          <ion-button (click)="eliminarPagoFijo(i)" fill="clear" color="danger">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <br>
+      <div class="setup-card">
+        <div class="section-header">
+          <ion-icon name="today-outline"></ion-icon>
+          <ion-label>Distribución de Gastos (%)</ion-label>
+          <div class="line"></div>
+        </div>
+        <ion-list lines="none" style="background: transparent;">
+          <ion-item class="input-item percent-item">
+            <ion-icon slot="start" name="airplane-outline" color="primary"></ion-icon>
+            <ion-label>Viajes</ion-label>
+            <ion-input type="number" formControlName="viajesPorcentaje" text-right placeholder="0"></ion-input>
+            <span slot="end">%</span>
+          </ion-item>
+          <ion-item class="input-item percent-item">
+            <ion-icon slot="start" name="construct-outline" color="warning"></ion-icon>
+            <ion-label>Imprevistos</ion-label>
+            <ion-input type="number" formControlName="imprevistosPorcentaje" placeholder="0"></ion-input>
+            <span slot="end">%</span>
+          </ion-item>
+          <ion-item class="input-item percent-item">
+            <ion-icon slot="start" name="gift-outline" color="secondary"></ion-icon>
+            <ion-label>Regalos</ion-label>
+            <ion-input type="number" formControlName="regalosPorcentaje" placeholder="0"></ion-input>
+            <span slot="end">%</span>
+          </ion-item>
+          <ion-item class="input-item percent-item">
+            <ion-icon slot="start" name="trending-up-outline" color="success"></ion-icon>
+            <ion-label>Ahorro</ion-label>
+            <ion-input type="number" formControlName="ahorroPorcentaje" placeholder="0"></ion-input>
+            <span slot="end">%</span>
+          </ion-item>
+        </ion-list>
+      </div>
+
+      <br>
+      <ion-button expand="block" (click)="calcularAhorro()" class="btn-main ion-margin-top">
+        Calcular Plan de Ahorro
+      </ion-button>
+
+    </form>
+
+    <div class="results-section" *ngIf="objetoGastos">
+
+      <div class="pill-separator">
+        <span class="pill-text">Resumen Anual</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box main">
+          <sub>Ahorro Anual</sub>
+          <h2>{{objetoGastos.ahorroAnual}} €</h2>
+        </div>
+        <div class="stat-box">
+          <sub>Gasto Fijo</sub>
+          <p>{{objetoGastos.gastoFijoTotal}} €</p>
+        </div>
+        <div class="stat-box">
+          <sub>Límite Anual</sub>
+          <p>{{objetoGastos.limiteAnual}} €</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="mini-box"><sub>Viajes</sub><br><strong>{{objetoGastos.limiteViajes}} €</strong></div>
+        <div class="mini-box"><sub>Regalos</sub><br><strong>{{objetoGastos.limiteRegalos}} €</strong></div>
+        <div class="mini-box"><sub>Imprevistos</sub><br><strong>{{objetoGastos.limiteImprevistos}} €</strong></div>
+      </div>
+
+      <div class="pill-separator">
+        <span class="pill-text">Resumen Mensual</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <sub>Limite Mensual</sub>
+          <p>{{objetoGastos.limiteMensual}} €</p>
+        </div>
+        <div class="stat-box">
+          <sub>Límite Diario</sub>
+          <p>{{objetoGastos.limiteDiario}} €</p>
+        </div>
+      </div>
+
+      <div class="results-section" *ngIf="objetoGastos">
+        <div class="action-container ion-margin-top">
+          <ion-button expand="block" (click)="guardarConfiguracion()" class="btn-main">
+            <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+            {{ idActual ? 'Actualizar Plan ' + anioActual : 'Crear Plan ' + anioActual }}
+          </ion-button>
+          <p class="last-sync" *ngIf="idActual">Última actualización: {{ fechaActualizacion }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

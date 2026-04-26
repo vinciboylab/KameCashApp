@@ -1,0 +1,115 @@
+<ion-content [fullscreen]="true">
+  <div class="header">
+    <div class="title">
+      <img src="../../../assets/icon.jpeg">
+      <div>
+        <h3>¡Hola Cristian!</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-wrapper">
+
+    <div class="featured-grid">
+      <div class="featured-card ion-activatable ripple-parent" *ngFor="let item of principales" [routerLink]="item.router">
+        <ion-icon [name]="item.icon"></ion-icon>
+        <h6>{{item.title}}</h6>
+      </div>
+    </div>
+
+    <div class="pill-separator">
+      <span class="pill-text">Categorías</span>
+    </div>
+
+    <div class="secondary-grid">
+      <div class="secondary-card ion-activatable ripple-parent" *ngFor="let item of secundarios"
+        [routerLink]="item.router">
+        <ion-ripple-effect></ion-ripple-effect>
+        <ion-icon [name]="item.icon"></ion-icon>
+        <p>{{item.title}}</p>
+      </div>
+    </div>
+
+    <div class="pill-separator">
+      <span class="pill-text">Valores</span>
+    </div>
+
+    <div class="setup-card">
+      <ion-grid>
+        <div class="section-header">
+
+          <ion-icon name="calendar-number-outline"></ion-icon>
+          <ion-label>MENSUAL</ion-label>
+          <div class="line"></div>
+
+          <div class="rpg-status" [ngClass]="getColorClass(informacion?.dias_restantes)">
+            <div class="inner-orb">
+              <span class="dias-num">{{ informacion?.dias_restantes }}</span>
+              <span class="dias-label">DÍAS</span>
+            </div>
+            <div class="orb-glow"></div>
+          </div>
+        </div>
+        <ion-row>
+          <ion-col size="4">
+            <div class="info-item">
+              <span class="info-label">Límite</span>
+              <span class="info-value">{{ informacion?.limite_mensual }} €</span>
+            </div>
+          </ion-col>
+          <ion-col size="4">
+            <div class="info-item" [ngClass]="getGastoClass(informacion?.consumo_mensual, informacion?.limite_mensual)">
+              <span class="info-label">Consumo</span>
+              <span class="info-value gasto-dinamico">{{ informacion?.consumo_mensual }} €</span>
+            </div>
+          </ion-col>
+          <ion-col size="4">
+            <div class="info-item" [ngClass]="getGastoClass(informacion?.consumo_mensual, informacion?.limite_mensual)">
+              <span class="info-label">Disponible</span>
+              <span class="info-value disponible-dinamico">{{ informacion?.disponible_mensual }} €</span>
+            </div>
+          </ion-col>
+        </ion-row>
+
+        <div class="section-header">
+          <ion-icon name="today-outline"></ion-icon>
+          <ion-label>Diario</ion-label>
+          <div class="line"></div>
+        </div>
+        <ion-row>
+          <ion-col size="4">
+            <div class="info-item">
+              <span class="info-label">Limite</span>
+              <span class="info-value">{{ informacion?.limite_diario }} €</span>
+            </div>
+          </ion-col>
+          <ion-col size="4">
+            <div class="info-item" [ngClass]="getGastoClass(informacion?.consumo_diario, informacion?.limite_diario)">
+              <span class="info-label">Consumo</span>
+              <span class="info-value gasto-dinamico">{{ informacion?.consumo_diario }} €</span>
+            </div>
+          </ion-col>
+          <ion-col size="4">
+            <div class="info-item" [ngClass]="getGastoClass(informacion?.consumo_diario, informacion?.limite_diario)">
+              <span class="info-label">Disponible</span>
+              <span class="info-value disponible-dinamico">{{ informacion?.disponible_diario }} €</span>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div class="action-card main-action ion-activatable ripple-parent" routerLink="/valores">
+      <ion-ripple-effect></ion-ripple-effect>
+      <div class="action-content">
+        <ion-icon name="rocket-outline"></ion-icon>
+        <div>
+          <h3>Crear nueva meta</h3>
+          <p>Configura tu plan de ahorro</p>
+        </div>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+    </div>
+
+  </div>
+</ion-content>

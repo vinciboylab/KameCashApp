@@ -1,0 +1,218 @@
+.stats-annual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 15px;
+
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 10px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      
+      small {
+        font-size: 0.7rem;
+        margin-left: 2px;
+        opacity: 0.7;
+      }
+    }
+
+    // --- Lógica de Colores de Texto y Barras ---
+
+    // Estado 1: Todo OK (Verde)
+    &.ok {
+      border-top: 3px solid #2fdf75;
+      .stat-value { color: #2fdf75; }
+      .mini-progress-bar .fill { background: #2fdf75; box-shadow: 0 0 8px #2fdf75; }
+    }
+
+    // Estado 2: Advertencia > 80% (Amarillo/Naranja)
+    &.advertencia {
+      border-top: 3px solid #ffd534;
+      .stat-value { color: #ffd534; }
+      .mini-progress-bar .fill { background: #ffd534; box-shadow: 0 0 8px #ffd534; }
+    }
+
+    // Estado 3: Crítico > 100% (Rojo)
+    &.critico {
+      border-top: 3px solid #eb445a;
+      .stat-value { color: #eb445a; }
+      .mini-progress-bar .fill { background: #eb445a; box-shadow: 0 0 8px #eb445a; }
+    }
+  }
+}
+
+// Estructura de la barra de progreso
+.mini-progress-bar {
+  width: 70%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+
+  .fill {
+    height: 100%;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+
+.chart-container {
+  margin: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  
+  .main-chart {
+    width: 100%;
+    height: 300px; // Altura suficiente para ver los 12 meses
+  }
+}
+
+.pill-separator {
+  margin-top: 20px;
+}
+
+.list-container {
+  padding: 0 15px 30px 15px;
+
+  ion-list {
+    background: transparent;
+  }
+
+  .item-gasto {
+    background: rgba(255, 255, 255, 0.03);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .icon-circle {
+        width: 40px;
+        height: 40px;
+        background: rgba(56, 128, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #3880ff;
+        font-size: 1.2rem;
+      }
+
+      .info {
+        display: flex;
+        flex-direction: column;
+        
+        .nombre {
+          color: #ffffff;
+          font-weight: 600;
+          font-size: 0.95rem;
+        }
+        
+        .fecha {
+          color: #94a3b8;
+          font-size: 0.75rem;
+          text-transform: capitalize;
+        }
+      }
+    }
+
+    .item-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+
+      .monto {
+        color: #eb445a; // Rojo porque es un gasto
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .comentario {
+        color: #64748b;
+        font-size: 0.7rem;
+        font-style: italic;
+        max-width: 120px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+    
+    ion-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      opacity: 0.3;
+    }
+  }
+}
+
+.custom-sliding {
+  background: transparent;
+  margin-bottom: 10px;
+  border-radius: 18px;
+
+  .item-gasto-wrapper {
+    --background: #181d2b; 
+    --background-focused: #181d2b;
+    --inner-padding-end: 0;
+    --padding-start: 0;
+    --inner-border-width: 0;
+  }
+
+  ion-item-options {
+    border-bottom: 0;
+    margin-right: 10px; // Espacio para que no choque con el siguiente ítem
+    
+    ion-item-option {
+      border-radius: 15px;
+      margin: 5px;
+      width: 50px;
+      
+      &.btn-edit { --background: #3880ff; margin-left: 20px;}
+      &.btn-delete { --background: #eb445a; }
+    }
+  }
+}
+
+// Asegúrate de que el item-gasto que ya tenías NO tenga margen inferior aquí, 
+// ya que el margen ahora lo lleva el custom-sliding
+.item-gasto {
+  width: 100%;
+  margin-bottom: 0 !important; 
+}

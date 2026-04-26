@@ -1,0 +1,283 @@
+
+.header {
+    padding: 25px 25px 40px;
+
+    .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        img {
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            border: 1px solid black;
+        }
+    }
+}
+
+.section-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: -10px;
+}
+
+.menu-wrapper {
+    padding: 0 25px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.featured-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 10px;
+    color: white;
+    overflow: hidden;
+
+    ion-icon {
+        font-size: 35px;
+        color: #4facfe;
+        margin-bottom: 6px;
+    }
+
+    p {
+        font-size: 13px;
+        opacity: 0.7;
+        margin-bottom: 5px;
+    }
+
+    .span-values{
+        font-size: 20px;
+        font-weight: 400;
+    }
+}
+
+.setup-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+
+  .info-label {
+    color: #4facfe;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .info-value {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.secondary-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 18px 10px;
+    text-align: center;
+    color: white;
+    transition: 0.2s ease;
+
+    &:active {
+        transform: scale(0.95);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    ion-icon {
+        font-size: 22px;
+        margin-bottom: 8px;
+        opacity: 0.9;
+    }
+
+    p {
+        font-size: 11px;
+        margin: 0;
+        font-weight: 500;
+    }
+}
+
+.main-action {
+    margin-top: 30px;
+
+    background: linear-gradient(135deg, rgba(79, 172, 254, 0.15), rgba(0, 242, 254, 0.05));
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    transition: all 0.2s ease;
+
+    &:active {
+        transform: scale(0.97);
+        background: rgba(79, 172, 254, 0.25);
+    }
+
+    .action-content {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        ion-icon {
+            font-size: 28px;
+            color: #00f2fe;
+            filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.3));
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    }
+}
+
+.rpg-status {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid;
+  transition: all 0.5s ease;
+
+  .inner-orb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    
+    .dias-num {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      font-family: 'Orbitron', sans-serif; // O cualquier fuente tipo "videojuego"
+    }
+    .dias-label {
+      font-size: 7px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+  }
+
+  // Capa de brillo pulsante
+  .orb-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: 0.5;
+    animation: pulse 2s infinite;
+  }
+
+  // ESTADOS DE COLOR (Friki Nivel Dios)
+  &.safe-zone {
+    color: #00d2ff;
+    border-color: #00d2ff;
+    background: rgba(0, 210, 255, 0.1);
+    .orb-glow { background: #00d2ff; }
+  }
+
+  &.warning-zone {
+    color: #ffca28;
+    border-color: #ffca28;
+    background: rgba(255, 202, 40, 0.1);
+    .orb-glow { background: #ffca28; }
+  }
+
+  &.danger-zone {
+    color: #e45252;
+    border-color: #e45252;
+    background: rgba(255, 82, 82, 0.1);
+    animation: shake 0.5s infinite; // ¡Vibración de peligro!
+    .orb-glow { background: #e45252; }
+  }
+}
+
+// ANIMACIONES
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+  100% { transform: scale(0.9); opacity: 0.3; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, 1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+/* Clases de estado para el gasto */
+.safe-gasto {
+  .gasto-dinamico, .disponible-dinamico {
+    color: #1add85; /* Azul/Verde */
+    text-shadow: 0 0 5px rgba(0, 210, 255, 0.4);
+  }
+}
+
+.warning-gasto {
+  .gasto-dinamico, .disponible-dinamico {
+    color: #ffca28; /* Amarillo */
+    text-shadow: 0 0 5px rgba(255, 202, 40, 0.4);
+  }
+}
+
+.danger-gasto {
+  .gasto-dinamico, .disponible-dinamico {
+    color: #ff5252; /* Rojo */
+    text-shadow: 0 0 8px rgba(255, 82, 82, 0.6);
+    font-weight: 800;
+  }
+}
+
+// Añade esto a tu CSS
+.disponible-dinamico {
+  transition: all 0.3s ease;
+  
+  // Si el valor es negativo (puedes controlarlo con otra función si quieres)
+  &.en-negativo {
+    color: #ff0000 !important;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    text-decoration: line-through; // ¡Como si hubieras perdido la vida!
+  }
+}

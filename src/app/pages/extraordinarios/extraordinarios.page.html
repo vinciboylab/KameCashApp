@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+
+  <div class="section-header">
+    <ion-icon [name]="iconoActual"></ion-icon>
+    <ion-label>{{categoriaActual}}</ion-label>
+    <div class="line"></div>
+  </div>
+
+  <div class="stats-annual-grid">
+    <div class="stat-card">
+      <span class="stat-label">Límite Anual</span>
+      <span class="stat-value">{{ datos?.limite_anual }}<small>€</small></span>
+    </div>
+
+    <div class="stat-card" [ngClass]="estadoPresupuesto">
+      <span class="stat-label">Consumo</span>
+      <span class="stat-value">{{ datos?.consumo_anual }}<small>€</small></span>
+      <div class="mini-progress-bar">
+        <div class="fill" [style.width.%]="porcentajeConsumo > 100 ? 100 : porcentajeConsumo"></div>
+      </div>
+    </div>
+
+    <div class="stat-card" [ngClass]="estadoPresupuesto">
+      <span class="stat-label">Disponible</span>
+      <span class="stat-value">{{ datos?.disponible }}<small>€</small></span>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <ion-icon name="analytics-outline"></ion-icon>
+    <ion-label>Grafica</ion-label>
+    <div class="line"></div>
+  </div>
+
+  <div class="chart-container" *ngIf="options">
+    <div [options]="options" class="main-chart" echarts></div>
+  </div>
+
+  <div class="pill-separator">
+    <span class="pill-text">Desglose de Pagos</span>
+  </div>
+  <br>
+
+  <div class="list-container">
+    <ion-list lines="none">
+
+      <ion-item-sliding *ngFor="let gasto of listaGastos" class="custom-sliding">
+
+        <ion-item-options side="end">
+          <ion-item-option (click)="editarGasto(gasto)" class="btn-edit">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-item-option>
+          <ion-item-option (click)="eliminarGasto(gasto)" class="btn-delete">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+
+        <ion-item class="item-gasto-wrapper">
+          <div class="item-gasto">
+            <div class="item-left">
+              <div class="icon-circle">
+                <ion-icon name="receipt-outline"></ion-icon>
+              </div>
+              <div class="info">
+                <span class="nombre">{{ gasto.nombre }}</span>
+                <span class="fecha">{{ gasto.created_at | date:'dd MMM yyyy' }}</span>
+              </div>
+            </div>
+            <div class="item-right">
+              <span class="monto">-{{ gasto.valor | number:'1.2-2' }}€</span>
+              <span class="comentario" *ngIf="gasto.comentario">{{ gasto.comentario }}</span>
+            </div>
+          </div>
+        </ion-item>
+
+      </ion-item-sliding>
+
+    </ion-list>
+  </div>
+
+</ion-content>

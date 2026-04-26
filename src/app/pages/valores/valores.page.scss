@@ -1,0 +1,180 @@
+.glass-container {
+  background: transparent;
+  min-height: 100%;
+}
+
+.setup-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.input-item {
+  --background: transparent;
+  --color: white;
+  --highlight-color-focused: #4facfe;
+
+  ion-label {
+    color: #4facfe !important;
+    font-size: 12px !important;
+    font-weight: 600;
+  }
+
+  ion-input {
+    --padding-start: 0;
+    font-size: 16px;
+  }
+}
+
+.pago-fijo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  
+  .small-input {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    flex: 1;
+  }
+}
+
+.flex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0 5px 0 5px;
+
+  .add-icon{
+    font-size: 25px;
+  }
+}
+
+.section-header {
+  flex: 1;
+
+  ion-label {
+    white-space: nowrap;
+  }
+
+  .line {
+    flex: 1;
+  }
+}
+
+ion-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin-top: 10px; /* Ajusta según la línea visual para nivelarlo con el texto */
+}
+
+// ESTILOS DE RESULTADOS
+.results-section {
+  padding-bottom: 50px;
+}
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;         // Permite que las cajas bajen de fila
+  justify-content: center; // ¡ESTA ES LA CLAVE! Centra los ítems de cada fila
+  gap: 10px;
+  margin-bottom: 15px;
+
+  .stat-box {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px 10px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    // Para que las cajas pequeñas se centren y no se estiren feo:
+    flex: 0 1 calc(50% - 10px); // Ocupan la mitad de la fila menos el gap
+    min-width: 120px;
+
+    &.main {
+      flex: 1 1 100%; // Ocupa todo el ancho disponible
+      background: rgba(79, 172, 254, 0.1);
+      border: 1px solid rgba(79, 172, 254, 0.3);
+      margin-bottom: 5px; // Un poco de aire con las de abajo
+      
+      h2 { 
+        color: #4facfe; 
+        margin: 5px 0 0; 
+        font-size: 28px; 
+        font-weight: 800; 
+      }
+    }
+
+    sub { 
+      color: rgba(255, 255, 255, 0.5); 
+      font-size: 10px; 
+      text-transform: uppercase; 
+      display: block; // Asegura que el sub esté arriba del número
+      margin-bottom: 20px;
+    }
+    
+    p { 
+      margin: 5px 0 0; 
+      font-weight: 600; 
+      color: white; 
+    }
+  }
+
+  // Si usas mini-box dentro del mismo contenedor
+  .mini-box {
+    flex: 0 1 calc(33.33% - 10px); // Si quieres 3 por fila
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 5px;
+    border-radius: 15px;
+    text-align: center;
+    
+    sub { font-size: 9px; color: rgba(255,255,255,0.4); display: block; }
+    strong { font-size: 13px; color: white; }
+  }
+}
+
+.action-container {
+  padding: 10px 5px 30px;
+
+  .last-sync {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+}
+
+.pill-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1;
+  }
+
+  .pill-text {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 6px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #aab4be;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}

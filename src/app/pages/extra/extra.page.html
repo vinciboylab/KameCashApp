@@ -1,0 +1,88 @@
+<ion-content class="ion-padding">
+
+  <div class="pill-separator">
+    <span class="pill-text">Mis Tarjetas</span>
+  </div><br>
+
+  <div class="cards-container">
+    <div class="gift-card" *ngFor="let extra of listaExtras" [style.border-top-color]="extra.color"
+      [class]="getNivelKi(extra)">
+
+      <div class="card-header">
+        <div class="card-title">
+          <h2>{{ extra.nombre }}</h2>
+          <span class="date">{{ extra.created_at | date:'dd-MM-yyyy' }}</span>
+        </div>
+        <ion-button fill="clear" color="danger" (click)="borrarTarjeta(extra)" size="small">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="card-body">
+        <div class="balance-info">
+          <span class="current">{{ extra.saldo_actual | number:'1.2-2' }}€</span>
+          <span class="total">de {{ extra.saldo_inicial }}€</span>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-bg">
+            <div class="progress-fill" [style.width.%]="(extra.saldo_actual / extra.saldo_inicial) * 100"
+              [style.background]="extra.color"></div>
+          </div>
+          <span class="percent">
+            {{ ((extra.saldo_actual / extra.saldo_inicial) * 100) | number:'1.0-0' }}%
+          </span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <ion-button fill="clear" size="small" (click)="anyadirGasto(extra)">
+          <ion-icon slot="start" name="remove-circle-outline"></ion-icon>
+          Gastar
+        </ion-button>
+
+        <ion-button fill="clear" size="small" color="medium" (click)="toggleDetalle(extra)">
+          {{ extra.abierto ? 'Cerrar' : 'Detalles' }}
+          <ion-icon slot="end" [name]="extra.abierto ? 'chevron-up' : 'chevron-down'"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="detalles-desplegable" *ngIf="extra.abierto">
+
+        <div class="movimiento-item" *ngFor="let gasto of pagosPorTarjeta[extra.id]">
+          <div class="mov-info">
+            <span class="mov-nombre">{{ gasto.nombre }}</span>
+            <span class="mov-fecha">{{ gasto.created_at | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div class="mov-acciones">
+            <span class="mov-valor">-{{ gasto.valor | number:'1.2-2' }}€</span>
+
+            <ion-button fill="clear" color="primary" (click)="editarGasto(gasto, extra)">
+              <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+
+            <ion-button fill="clear" color="danger" (click)="eliminarGasto(gasto, extra)">
+              <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <div class="sin-movimientos" *ngIf="!pagosPorTarjeta[extra.id] || pagosPorTarjeta[extra.id].length === 0">
+          No hay gastos registrados todavía.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="listaExtras.length === 0">
+    <ion-icon name="wallet-outline"></ion-icon>
+    <p>Aún no tienes Tarjetas extra creados.</p>
+    <ion-button fill="outline" (click)="abrirFormulario()">Crear el primero</ion-button>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="abrirFormulario()" class="db-ball">
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

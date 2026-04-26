@@ -1,0 +1,77 @@
+.form-wrapper {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header-section {
+  padding: 10px 0;
+  
+  .badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--ion-color-primary-light, #4dabf7);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    background: linear-gradient(to right, #ffffff, #a5d8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 8px 0 0;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
+    margin: 4px 0;
+  }
+}
+
+.card-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; // Espacio entre líneas
+}
+
+.input-item {
+  --background: rgba(255, 255, 255, 0.1); // Fondo semi-transparente para el azul
+  --color: white;
+  --border-radius: 16px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 4px;
+
+
+  ion-icon {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin-top: 12px;
+  }
+
+  ion-label {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-weight: 700 !important;
+    font-size: 0.8rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  ion-input, ion-textarea, ion-select {
+    --color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+// Ajuste para el placeholder en modo oscuro/azul
+::placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}

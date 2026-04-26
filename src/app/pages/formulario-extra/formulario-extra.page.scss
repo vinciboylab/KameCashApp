@@ -1,0 +1,50 @@
+.form-item {
+  margin-bottom: 20px;
+
+  ion-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    padding-left: 5px;
+  }
+}
+
+.custom-input {
+  --background: rgba(255, 255, 255, 0.05);
+  --border-radius: 12px;
+  --padding-start: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.color-grid {
+  display: flex;
+  flex-wrap: wrap; // Permite que los colores bajen a la siguiente fila
+  gap: 15px; // Espacio uniforme entre círculos
+  padding: 15px;
+  justify-content: center; // Centra los círculos en la pantalla
+
+  .color-dot {
+    // Para que salgan exactamente 6 por fila:
+    // Calculamos el 100% / 6 y restamos un poco el gap
+    width: calc((100% / 6) - 15px);
+    max-width: 40px; // Límite para que no se estiren en tablets
+    aspect-ratio: 1 / 1; // Mantiene el círculo perfecto
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(84, 84, 84, 0.3);
+
+    &.active {
+      border: 3px solid white;
+      transform: scale(1.2);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+.btn-guardar {
+  margin-top: 30px;
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: bold;
+}
