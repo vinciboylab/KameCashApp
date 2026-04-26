@@ -17,9 +17,13 @@ log.txt
 /.versions
 /coverage
 
+# Dependencias (nunca se suben)
+node_modules/
+
 # Ionic
 /.ionic
 /www
+/browser
 /platforms
 /plugins
 
@@ -75,3 +79,9 @@ src/environments/environment.prod.ts
 
 # Otros archivos que podrían tener keys
 .env
+
+# Archivos de Android (se crean al firmar la app)
+*.jks
+*.keystore
+*.Key
+/android/app/build
