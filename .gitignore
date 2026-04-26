@@ -74,11 +74,9 @@ testem.log
 Thumbs.db
 
 # Ambientes con llaves sensibles
-src/environments/environment.ts
-src/environments/environment.prod.ts
-
-# Otros archivos que podrían tener keys
+/src/environments
 .env
+venv/
 
 # Archivos de Android (se crean al firmar la app)
 *.jks
