@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -92,8 +92,10 @@ export class Supabase {
       tipo: String(nuevoGasto.tipo) || '',
       comentario: String(nuevoGasto.comentario) || '',
       tarjeta_id: String(nuevoGasto.tarjeta_id) || '',
+      created_at: nuevoGasto.created_at,
+      updated_at: nuevoGasto.created_at
     };
-
+    
     return await this.supabase
       .from('gastos')
       .upsert(dataToSave)
@@ -120,16 +122,16 @@ export class Supabase {
     }
   }
 
-  // ----------------------------------- CREAR EXTRA ---------------------------------
+  // ----------------------------------- CREAR TARJETA EXTRA ---------------------------------
   async crearExtra(extra: any) {
-    // Preparamos el objeto para Supabase
+    // 1. Limpiamos y validamos los datos antes de enviar
+    
     const dataToSave = {
-      // Si viene el ID (desde el payload), lo incluimos para que haga UPDATE
       ...(extra.id && { id: extra.id }),
-      nombre: String(extra.nombre) || '',
-      saldo_inicial: Number(extra.saldo_actual) || 0,
-      saldo_actual: String(extra.saldo_actual) || 0,
-      color: String(extra.color) || ''
+      nombre: extra.nombre,
+      saldo_inicial: Number(extra.saldo_inicial) || 0,
+      saldo_actual: Number(extra.saldo_inicial) || 0,
+      color: extra.color || ''
     };
 
     return await this.supabase
@@ -158,6 +160,23 @@ export class Supabase {
     }
   }
 
+
+  // ------------------------------ EDTAR TARJETAS EXTRAS --------------------------
+  async editarTarjetaExtra(idExtra: string, nuevoNombre: string, nuevoSaldoInicial: number, nuevoColor: string) {
+    const { data, error } = await this.supabase.rpc('editar_tarjeta_extra', {
+      target_id: idExtra,
+      nuevo_nombre: nuevoNombre,
+      nuevo_saldo_inicial: nuevoSaldoInicial,
+      nuevo_color: nuevoColor
+    });
+
+    if (error) {
+      console.error('Error en RPC editar_tarjeta_extra:', error.message);
+    }
+
+    return { data, error };
+  }
+
   // ------------------------------ RECUPERAR CARGOS EXTRAS --------------------------
   async recuperarCargosExtras(idTarjeta: string) {
     return await this.supabase
@@ -178,12 +197,13 @@ export class Supabase {
   }
 
   // -------------------------------- EDITAR GASTOS EXTRAS --------------------------
-  async editarGastoExtra(idGasto: string, idExtra: string, nuevoValor: number, nuevoNombre: string) {
+  async editarGastoExtra(idGasto: string, idExtra: string, nuevoValor: number, nuevoNombre: string, nuevaFecha: string) {
     const { data, error } = await this.supabase.rpc('editar_gasto_extra', {
       p_id_gasto: idGasto,     // Asegúrate que idGasto no sea null
       p_id_tarjeta: idExtra,   // Asegúrate que idExtra no sea null
       p_nuevo_valor: nuevoValor,
-      p_nuevo_nombre: nuevoNombre
+      p_nuevo_nombre: nuevoNombre,
+      p_nueva_fecha: nuevaFecha
     });
 
     if (error) console.error('Error en RPC editar_gasto_extra:', error);

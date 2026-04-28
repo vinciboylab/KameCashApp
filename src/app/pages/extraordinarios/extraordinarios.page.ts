@@ -1,23 +1,25 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { SHARED_IONIC_COMPONENTS } from 'src/app/ionic-components.config';
 import { ModalController, IonList, IonItemSliding, IonItemOptions, IonItemOption } from '@ionic/angular/standalone';
 import { Supabase } from 'src/app/services/supabase';
 import { ActivatedRoute } from '@angular/router';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { GastosPage } from '../gasto/gasto.page';
+import { ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-extraordinarios',
   templateUrl: './extraordinarios.page.html',
   styleUrls: ['./extraordinarios.page.scss'],
   standalone: true,
-  imports: [IonItemOption, IonItemOptions, IonItemSliding, IonList, SHARED_IONIC_COMPONENTS, 
+  imports: [IonItemOption, IonItemOptions, IonItemSliding, IonList, SHARED_IONIC_COMPONENTS,
     CommonModule, FormsModule, NgxEchartsModule]
 })
 export class ExtraordinariosPage implements OnInit {
 
+  @ViewChild(IonList) ionList!: IonList; // Añade esta referencia
   categoriaActual: string = '';
   iconoActual: string = '';
   porcentajeConsumo: number = 0;
@@ -25,16 +27,14 @@ export class ExtraordinariosPage implements OnInit {
   options: any;
   listaGastos: any;
 
-  constructor(private supabaseService: Supabase, private fb: FormBuilder, private modalCtrl: ModalController,
-    private route: ActivatedRoute
-  ) { }
+  constructor(private supabaseService: Supabase, private modalCtrl: ModalController, private route: ActivatedRoute) { }
 
   ngOnInit() {
     this.categoriaActual = this.route.snapshot.paramMap.get('categoria') || '';
 
-    if(this.categoriaActual == 'Regalos'){ this.iconoActual = 'gift-outline'}
-    if(this.categoriaActual == 'Imprevistos'){ this.iconoActual = 'construct-outline'}
-    if(this.categoriaActual == 'Viajes'){ this.iconoActual = 'airplane-outline'}
+    if (this.categoriaActual == 'Regalos') { this.iconoActual = 'gift-outline' }
+    if (this.categoriaActual == 'Imprevistos') { this.iconoActual = 'construct-outline' }
+    if (this.categoriaActual == 'Viajes') { this.iconoActual = 'airplane-outline' }
     this.cargarDatosAnuales();
   }
 
@@ -45,13 +45,14 @@ export class ExtraordinariosPage implements OnInit {
     return 'ok'; // Todo bajo control
   }
 
-  async cargarDatosAnuales() {
+  /*async cargarDatosAnuales() {
     try {
       // Llamamos al RPC pasándole la categoría (ej: 'Viajes')
       const res: any = await this.supabaseService.obtenerDatosExtraordinarios(this.categoriaActual);
 
       // Verificamos si hay error o si no hay datos
       if (!res) {
+        this.listaGastos = []; // Limpiamos si no hay respuesta
         console.error('No se recibió respuesta de Supabase');
         return;
       }
@@ -71,8 +72,49 @@ export class ExtraordinariosPage implements OnInit {
 
       if (listado) {
         this.listaGastos = listado;
+
         // Si necesitas un ID de referencia (por ejemplo, de la tabla valores)
         // podrías sacarlo si lo incluyes en el RPC, pero aquí ya tienes los gastos.
+      }
+
+    } catch (err) {
+      console.error('Error en cargarDatosAnuales:', err);
+    }
+  }*/
+
+  async cargarDatosAnuales() {
+    try {
+      const res: any = await this.supabaseService.obtenerDatosExtraordinarios(this.categoriaActual);
+
+      if (!res) {
+        this.listaGastos = []; // Limpiamos si no hay respuesta
+        return;
+      }
+
+      const { stats, grafica, listado } = res;
+
+      // Si listado es nulo o vacío, reseteamos todo a cero
+      if (!listado || listado.length === 0) {
+        this.listaGastos = [];
+        this.porcentajeConsumo = 0;
+        this.datos = {
+          limite_anual: stats?.limite_anual || 0,
+          consumo_anual: 0,
+          disponible: stats?.limite_anual || 0
+        };
+        this.options = null; // Oculta la gráfica si no hay datos
+        return;
+      }
+
+      // Si hay datos, asignamos normalmente
+      this.listaGastos = listado;
+      this.datos = stats;
+      if (this.datos.limite_anual > 0) {
+        this.porcentajeConsumo = (this.datos.consumo_anual / this.datos.limite_anual) * 100;
+      }
+
+      if (grafica) {
+        this.generarGraficaAnual(grafica);
       }
 
     } catch (err) {
@@ -169,7 +211,7 @@ export class ExtraordinariosPage implements OnInit {
   }
 
   async editarGasto(gasto: any) {
-    gasto.categoria = this.categoriaActual;
+    gasto.tipo = this.categoriaActual;
     const modal = await this.modalCtrl.create({
       component: GastosPage,
       componentProps: {
@@ -183,7 +225,7 @@ export class ExtraordinariosPage implements OnInit {
 
     // Esperamos a que el modal se cierre
     const { data } = await modal.onDidDismiss();
-    
+
 
     if (data?.actualizado) {
       await this.cargarDatosAnuales();
@@ -191,8 +233,15 @@ export class ExtraordinariosPage implements OnInit {
   }
 
   async eliminarGasto(gasto: any) {
+    // 1. Cerramos cualquier ítem deslizado para que no se bloquee la UI
+    if (this.ionList) {
+      await this.ionList.closeSlidingItems();
+    }
+
     const { error } = await this.supabaseService.eliminarGasto(gasto.id);
+
     if (!error) {
+      // 2. Refrescamos los datos
       await this.cargarDatosAnuales();
     }
   }

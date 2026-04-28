@@ -29,7 +29,8 @@ import {
     IonAccordion,
     IonFab,
     IonFabButton,
-    IonText
+    IonText,
+    IonModal
 } from '@ionic/angular/standalone';
 
 // Los exportamos como un array para facilitar la importación masiva
@@ -64,5 +65,6 @@ export const SHARED_IONIC_COMPONENTS = [
     IonNote,
     IonFab,
     IonFabButton,
-    IonText
+    IonText,
+    IonModal
 ];

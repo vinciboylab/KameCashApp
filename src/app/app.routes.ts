@@ -33,5 +33,13 @@ export const routes: Routes = [
   {
     path: 'formulario-extra',
     loadComponent: () => import('./pages/formulario-extra/formulario-extra.page').then( m => m.FormularioExtraPage)
+  },
+  {
+    path: 'estadisticas',
+    loadComponent: () => import('./pages/estadisticas/estadisticas.page').then( m => m.EstadisticasPage)
+  },
+  {
+    path: 'anuales',
+    loadComponent: () => import('./pages/anuales/anuales.page').then( m => m.AnualesPage)
   }
 ];

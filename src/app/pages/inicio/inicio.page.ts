@@ -10,12 +10,14 @@ import { Supabase } from 'src/app/services/supabase';
   templateUrl: './inicio.page.html',
   styleUrls: ['./inicio.page.scss'],
   standalone: true,
-  imports: [ SHARED_IONIC_COMPONENTS, CommonModule, FormsModule, RouterLink ]
+  imports: [SHARED_IONIC_COMPONENTS, CommonModule, FormsModule, RouterLink]
 })
 
 export class InicioPage implements OnInit {
 
   informacion: any | undefined
+
+  salida: any;
 
   principales = [
     { title: 'Gasto', icon: 'card-outline', router: '/gasto' },
@@ -26,14 +28,17 @@ export class InicioPage implements OnInit {
     { title: 'Viajes', icon: 'airplane-outline', router: ['/extraordinarios', { categoria: 'Viajes' }] },
     { title: 'Imprevistos', icon: 'construct-outline', router: ['/extraordinarios', { categoria: 'Imprevistos' }] },
     { title: 'Rgalos', icon: 'gift-outline', router: ['/extraordinarios', { categoria: 'Regalos' }] },
-    { title: 'Estadisticas', icon: 'stats-chart-outline', router: '/graficas' },
-    { title: 'Anuales', icon: 'analytics-outline', router: '/cuentas-anuales' },
+    { title: 'Estadisticas', icon: 'stats-chart-outline', router: '/estadisticas' },
+    { title: 'Anuales', icon: 'analytics-outline', router: '/anuales' },
     { title: 'Extra', icon: 'star-outline', router: '/extra' },
   ];
 
-  constructor(private supabaseService: Supabase) {}
+  constructor(private supabaseService: Supabase) { }
 
-  ngOnInit() {
+  ngOnInit() {}
+
+  ionViewWillEnter() {
+    console.log('La página va a entrar, refrescando datos...');
     this.cargarGastos();
   }
 
@@ -55,11 +60,8 @@ export class InicioPage implements OnInit {
 
   async cargarGastos() {
     const info = await this.supabaseService.calculoMensualDiario();
-
     if (info) {
       this.informacion = info;
-    } else {
-      console.warn("No se encontraron límites configurados.");
     }
   }
 }

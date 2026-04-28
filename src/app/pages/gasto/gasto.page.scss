@@ -51,7 +51,7 @@
 
 
   ion-icon {
-    color: #ffffff;
+    color: #4facfe;
     font-size: 1.4rem;
     margin-top: 12px;
   }
@@ -74,4 +74,61 @@
 // Ajuste para el placeholder en modo oscuro/azul
 ::placeholder {
   color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.frike-date-button {
+  margin-top: 10px;
+  --background: rgba(79, 172, 254, 0.1);
+  --color: #fff;
+  border: 1px solid rgba(79, 172, 254, 0.3);
+  border-radius: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+
+  &::part(native) {
+    padding: 8px;
+  }
+}
+
+/* Estilo para el calendario dentro del modal */
+.date-item {
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  align-items: flex-start; /* Alinea el icono arriba */
+
+  .date-icon {
+    margin-top: 16px; /* Baja el icono para que cuadre con el texto */
+    color: #4facfe;
+    font-size: 24px;
+  }
+
+  .date-content {
+    margin-top: 12px;
+    padding: 10px;
+    
+    ion-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+  }
+}
+
+/* ESTO ES LO QUE QUITA EL GRIS FEO DE LOS BOTONES */
+.datetime-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+
+  ion-datetime-button {
+    /* Quitamos el fondo gris de sistema */
+    &::part(native) {
+      background: #2a2a2a; /* Un gris oscuro elegante */
+      color: white;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
 }

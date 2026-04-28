@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SHARED_IONIC_COMPONENTS } from 'src/app/ionic-components.config';
 import { FormularioExtraPage } from '../formulario-extra/formulario-extra.page';
-import { ModalController } from '@ionic/angular/standalone';
+import { ModalController, IonList, IonItemSliding, IonItemOptions, IonItemOption } from '@ionic/angular/standalone';
 import { Supabase } from 'src/app/services/supabase';
 import { AlertController } from '@ionic/angular';
 import { GastosPage } from '../gasto/gasto.page';
@@ -13,7 +13,7 @@ import { GastosPage } from '../gasto/gasto.page';
   templateUrl: './extra.page.html',
   styleUrls: ['./extra.page.scss'],
   standalone: true,
-  imports: [SHARED_IONIC_COMPONENTS, CommonModule, FormsModule]
+  imports: [IonItemOption, IonItemOptions, IonItemSliding, IonList, SHARED_IONIC_COMPONENTS, CommonModule, FormsModule]
 })
 export class ExtraPage implements OnInit {
 
@@ -53,9 +53,7 @@ export class ExtraPage implements OnInit {
         idExtra: fondo.id,
         nombreExtra: fondo.nombre
       },
-      mode: 'ios',
-      initialBreakpoint: 0.85,
-      breakpoints: [0, 0.85]
+      mode: 'ios'
     });
 
     await modal.present();
@@ -91,13 +89,20 @@ export class ExtraPage implements OnInit {
       component: FormularioExtraPage,
       breakpoints: [0, 0.5, 0.85],
       initialBreakpoint: 0.85,
-      handle: true // Añade la rayita arriba para poder arrastrarlo
+      handle: true
     });
 
     await modal.present();
     const { data } = await modal.onDidDismiss();
-    if (data?.creado) {
-      await this.cargarExtras();
+
+    // CAMBIO: Si data existe, es que el usuario rellenó el modal y dio a "Crear"
+    if (data) {
+      const { error } = await this.supabaseService.crearExtra(data);
+      if (!error) {
+        await this.cargarExtras(); // Recargamos la lista
+      } else {
+        console.error('Error al crear tarjeta:', error);
+      }
     }
   }
 
@@ -170,6 +175,30 @@ export class ExtraPage implements OnInit {
     // El modal de GastosPage debe llamar al RPC de editar_gasto_extra al guardar
     if (data?.actualizado) {
       this.cargarExtras();
+    }
+  }
+
+  async editarTarjeta(extra: any) {
+    const modal = await this.modalCtrl.create({
+      component: FormularioExtraPage,
+      componentProps: { extra: { ...extra } } // Le pasamos la tarjeta al modal
+    });
+
+    await modal.present();
+    const { data } = await modal.onDidDismiss();
+
+    if (data) {
+      const { error } = await this.supabaseService.editarTarjetaExtra(
+        extra.id,
+        data.nombre,
+        data.saldo_inicial,
+        data.color
+      );
+
+      if (!error) {
+        await this.cargarExtras();
+      } else {
+      }
     }
   }
 

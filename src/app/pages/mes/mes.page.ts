@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { SHARED_IONIC_COMPONENTS } from 'src/app/ionic-components.config';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { Supabase } from 'src/app/services/supabase';
-import { ModalController } from '@ionic/angular/standalone';
+import { ModalController, IonItemSliding, IonItemOptions, IonItemOption } from '@ionic/angular/standalone';
 import { GastosPage } from '../gasto/gasto.page';
 
 @Component({
@@ -12,7 +12,7 @@ import { GastosPage } from '../gasto/gasto.page';
   templateUrl: './mes.page.html',
   styleUrls: ['./mes.page.scss'],
   standalone: true,
-  imports: [SHARED_IONIC_COMPONENTS, CommonModule, FormsModule, NgxEchartsModule]
+  imports: [IonItemOption, IonItemOptions, IonItemSliding, SHARED_IONIC_COMPONENTS, CommonModule, FormsModule, NgxEchartsModule]
 })
 export class MesPage implements OnInit {
 
@@ -20,12 +20,13 @@ export class MesPage implements OnInit {
   options: any = {}; // Para ECharts
   gastoTotal: number = 0;
   limiteMensual: number = 0;
-  reservaHistorica: number = 0;
   valorOpcionSelect: string | undefined;
   valorMesSelecciondo: string | undefined;
   listaGastos: any = [];
   gastos: any = [];
   listaOpcionesSelect: any;
+  categoriaAbierta: string | undefined;
+  datosMes: any = null;
   readonly CATEGORIAS_MASTER = ['Restaurantes', 'Comida', 'Frikeo', 'Gasolina', 'Gamer', 'Otros'];
 
   constructor(private supabaseService: Supabase, private modalCtrl: ModalController) { }
@@ -39,11 +40,6 @@ export class MesPage implements OnInit {
     this.valorOpcionSelect = `${mes.charAt(0).toUpperCase()}${mes.slice(1)} ${anio}`;
     this.seleccionaMes({ detail: { value: hoy } });
   }
-
-  graficaBarra() { }
-  graficaLinea() { }
-  graficaCirculo() { }
-  segmentChanged(event: any) { }
 
   calcularTotalCategoria(lista: any[]): string {
     const total = lista.reduce((acc, item) => acc + (parseFloat(item.valor) || 0), 0);
@@ -70,19 +66,20 @@ export class MesPage implements OnInit {
     else {
       mesAnio = event;
     }
-    
+
     this.valorMesSelecciondo = mesAnio;
     const data = await this.supabaseService.obtenerDatosMes(mesAnio);
     if (data) {
-      // 1. Los meses para el selector vienen aquí ahora
+
+      // Recupero los datos de la funcion
+      this.datosMes = data;
+
+      // Los meses para el selector vienen aquí ahora
       this.listaOpcionesSelect = data.meses;
 
-      // 2. La reserva histórica
-      this.reservaHistorica = data.cumulo;
-
-      // 3. Los gastos y la gráfica
+      // Los gastos y la gráfica
       this.listaGastos = this.agruparPorCategoria(data.gastos);
-      this.prepararGrafica(data.gastos);
+      this.prepararGrafica(this.datosMes.gastos);
     }
   }
 
@@ -240,10 +237,20 @@ export class MesPage implements OnInit {
   }
 
   async eliminarItem(datos: any) {
+    // Guardamos el nombre de la categoría antes de borrar
+    const categoriaActual = this.listaGastos.find((g: { lista: { id: any; }[]; }) => g.lista.some((item: { id: any; }) => item.id === datos.id))?.nombre;
+
     const { error } = await this.supabaseService.eliminarGasto(datos.id);
     if (!error) {
-      console.log('eliminado');
       this.seleccionaMes({ detail: { value: this.valorMesSelecciondo } });
     }
+    // Después de actualizar la lista, forzamos que se mantenga abierta
+    setTimeout(() => {
+      this.categoriaAbierta = categoriaActual;
+    }, 100);
+  }
+
+  trackByFn(index: number, item: any) {
+    return item.nombre; // O un ID único si lo tienes
   }
 }

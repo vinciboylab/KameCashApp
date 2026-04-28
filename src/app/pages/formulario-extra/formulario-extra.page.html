@@ -1,6 +1,6 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>Nueva Tarjeta</ion-title>
+    <ion-title>{{ extra ? 'Editar Tarjeta' : 'Nueva Tarjeta' }}</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="cancelar()" color="medium">Cerrar</ion-button>
     </ion-buttons>
@@ -27,15 +27,16 @@
     <ion-label>Color de la Tarjeta</ion-label>
     <div class="color-grid">
       <div *ngFor="let c of listaColores" 
-           [style.background]="c"
+           [style.background]="c" 
            class="color-dot"
-           [class.active]="colorSeleccionado === c"
+           [class.active]="colorSeleccionado === c" 
            (click)="colorSeleccionado = c">
       </div>
     </div>
   </div>
 
-  <ion-button expand="block" (click)="guardar()" [disabled]="!nombre || !saldo" class="btn-guardar">
-    Crear Tarjeta
+  <ion-button expand="block" (click)="guardar()" [disabled]="!nombre || saldo <= 0">
+    {{ extra ? 'Actualizar Tarjeta' : 'Crear Tarjeta' }}
   </ion-button>
+
 </ion-content>

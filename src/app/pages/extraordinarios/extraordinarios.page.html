@@ -41,41 +41,47 @@
   </div>
   <br>
 
-  <div class="list-container">
-    <ion-list lines="none">
+<div class="list-container">
+  <ion-list lines="none">
+    <ion-item-sliding *ngFor="let gasto of listaGastos" class="custom-sliding">
 
-      <ion-item-sliding *ngFor="let gasto of listaGastos" class="custom-sliding">
+      <ion-item-options side="end">
+        <ion-item-option (click)="editarGasto(gasto)" class="btn-edit">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option (click)="eliminarGasto(gasto)" class="btn-delete">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
 
-        <ion-item-options side="end">
-          <ion-item-option (click)="editarGasto(gasto)" class="btn-edit">
-            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
-          </ion-item-option>
-          <ion-item-option (click)="eliminarGasto(gasto)" class="btn-delete">
-            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-          </ion-item-option>
-        </ion-item-options>
-
-        <ion-item class="item-gasto-wrapper">
+      <ion-item class="item-gasto-wrapper" (click)="gasto.abierto = !gasto.abierto">
+        <div style="width: 100%;">
+          
           <div class="item-gasto">
             <div class="item-left">
               <div class="icon-circle">
-                <ion-icon name="receipt-outline"></ion-icon>
+                <ion-icon name="{{ iconoActual }}"></ion-icon>
               </div>
               <div class="info">
                 <span class="nombre">{{ gasto.nombre }}</span>
-                <span class="fecha">{{ gasto.created_at | date:'dd MMM yyyy' }}</span>
+                <span class="ver-comentario" *ngIf="gasto.comentario">Ver comentario</span>
               </div>
             </div>
             <div class="item-right">
               <span class="monto">-{{ gasto.valor | number:'1.2-2' }}€</span>
-              <span class="comentario" *ngIf="gasto.comentario">{{ gasto.comentario }}</span>
+              <span class="fecha">{{ gasto.created_at | date:'dd-MM-yyyy' }}</span>
             </div>
           </div>
-        </ion-item>
 
-      </ion-item-sliding>
+          <div class="comentario-desplegable" *ngIf="gasto.comentario && gasto.abierto">
+            <p class="texto-comentario">{{ gasto.comentario }}</p>
+          </div>
 
-    </ion-list>
-  </div>
+        </div>
+      </ion-item>
+
+    </ion-item-sliding>
+  </ion-list>
+</div>
 
 </ion-content>

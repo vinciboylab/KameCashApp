@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule, Validators } from '@angular/forms';
 import { SHARED_IONIC_COMPONENTS } from 'src/app/ionic-components.config';
-import { ModalController } from '@ionic/angular/standalone';
+import { ModalController, NavParams } from '@ionic/angular/standalone';
 import { Supabase } from 'src/app/services/supabase';
 
 @Component({
@@ -15,48 +15,40 @@ import { Supabase } from 'src/app/services/supabase';
 })
 export class FormularioExtraPage implements OnInit {
   nombre: string = '';
-  saldo: number | null = null;
+  saldo = 0;
   colorSeleccionado: string = '#3880ff';
-
   listaColores = [
-    '#3880ff', '#2fdf75', '#ffd534', '#919191', '#a333c8', '#d58230', 
-    '#44aeeb', '#20dabb', '#bca137', '#c1c1c1', '#d260d2', '#e4a260', 
+    '#3880ff', '#2fdf75', '#ffd534', '#919191', '#a333c8', '#d58230',
+    '#44aeeb', '#20dabb', '#bca137', '#c1c1c1', '#d260d2', '#e4a260',
   ];
+  @Input() extra: any; // Recibe la tarjeta si editas
 
   constructor(private modalCtrl: ModalController, private supabaseService: Supabase) { }
 
   ngOnInit(): void {
+    // SI HAY INFO EN 'EXTRA', RELLENAMOS LAS VARIABLES
+    if (this.extra) {
+      this.nombre = this.extra.nombre;
+      this.saldo = this.extra.saldo_inicial; // OJO: usa el nombre exacto de tu tabla
+      this.colorSeleccionado = this.extra.color || '#4facfe';
+    }
   }
 
   cancelar() {
     this.modalCtrl.dismiss();
   }
 
-  async guardar() { // Añadimos 'async' aquí
-    const data = {
+  guardar() {
+    // Creamos el objeto con los datos de las variables [(ngModel)]
+    const datosTarjeta = {
       nombre: this.nombre,
-      saldo_inicial: this.saldo,
-      saldo_actual: this.saldo,
-      color: this.colorSeleccionado,
-      icono: 'wallet-outline',
-      created_at: new Date()
+      saldo_inicial: Number(this.saldo), // Forzamos que sea número
+      color: this.colorSeleccionado
     };
 
-    try {
-      // 1. Esperamos a que Supabase responda
-      const { error } = await this.supabaseService.crearExtra(data);
+    console.log('Datos que salen del modal:', datosTarjeta);
 
-      // 2. Comprobamos si hubo un error real en la inserción
-      if (!error) {
-        // 3. Cerramos devolviendo la señal de éxito
-        await this.modalCtrl.dismiss({ creado: true });
-      } else {
-        console.error("Error de Supabase:", error.message);
-        // Opcional: mostrar una alerta al usuario aquí
-      }
-    } catch (e) {
-      console.error("Error inesperado:", e);
-    }
+    // Enviamos los datos de vuelta a la página que abrió el modal
+    this.modalCtrl.dismiss(datosTarjeta);
   }
-
 }

@@ -39,7 +39,12 @@ import {
     addOutline,
     chevronDown,
     chevronUp,
-    saveOutline
+    saveOutline,
+    chatbubbleEllipsesOutline,
+    chevronDownOutline,
+    calendarOutline,
+    chevronUpOutline,
+    hammerOutline
 } from 'ionicons/icons';
 
 export const APP_ICONS = {
@@ -83,5 +88,10 @@ export const APP_ICONS = {
     'add-outline': addOutline,
     'chevron-down': chevronDown,
     'chevron-up': chevronUp,
-    'save-outline': saveOutline
+    'save-outline': saveOutline,
+    'chatbubble-ellipses-outline': chatbubbleEllipsesOutline,
+    'chevron-down-outline': chevronDownOutline,
+    'calendar-outline': calendarOutline,
+    'chevron-up-outline': chevronUpOutline,
+    'hammer-outline': hammerOutline
 };

@@ -1,27 +1,13 @@
 <ion-content [fullscreen]="true">
 
-  <!--<div class="mission-selector">
-    <div class="top-tag">Mes Seleccionado</div>
-    <div class="selector-body">
-      <ion-icon name="calendar-number-outline"></ion-icon>
-      <ion-select (ionChange)="seleccionaMes($event)" [placeholder]="valorOpcionSelect" interface="popover" mode="ios"
-        class="frike-select">
-        <ion-select-option *ngFor="let opcion of listaOpcionesSelect" [value]="opcion.valor">
-          {{ opcion.etiqueta }}
-        </ion-select-option>
-      </ion-select>
-    </div>
-    <div class="bottom-line"></div>
-  </div>-->
-
   <div class="mission-dashboard">
     <div class="dashboard-inner">
-      
       <div class="selector-part">
         <div class="top-tag">Mes Seleccionado</div>
         <div class="selector-body">
           <ion-icon name="calendar-number-outline"></ion-icon>
-          <ion-select (ionChange)="seleccionaMes($event)" [placeholder]="valorOpcionSelect" interface="popover" mode="ios" class="frike-select">
+          <ion-select (ionChange)="seleccionaMes($event)" [placeholder]="valorOpcionSelect" interface="action-sheet"
+            mode="ios" class="frike-select">
             <ion-select-option *ngFor="let opcion of listaOpcionesSelect" [value]="opcion.valor">
               {{ opcion.etiqueta }}
             </ion-select-option>
@@ -31,61 +17,57 @@
 
       <div class="v-divider"></div>
 
-      <div class="reserve-part" [ngClass]="reservaHistorica >= 0 ? 'pos' : 'neg'">
+      <div class="reserve-part" [ngClass]="datosMes?.reserva_historica >= 0 ? 'pos' : 'neg'">
         <div class="top-tag">Reserva</div>
         <div class="reserve-body">
-          <span class="value">{{reservaHistorica.toFixed(2)}}<small>€</small></span>
-          <ion-icon [name]="reservaHistorica >= 0 ? 'trending-up-outline' : 'trending-down-outline'"></ion-icon>
+          <span class="value">{{datosMes?.reserva_historica?.toFixed(2)}}<small>€</small></span>
+          <ion-icon
+            [name]="datosMes?.reserva_historica >= 0 ? 'trending-up-outline' : 'trending-down-outline'"></ion-icon>
         </div>
       </div>
-
     </div>
+
     <div class="bottom-line"></div>
+
   </div>
 
   <div class="chart-container" *ngIf="options">
-    <div class="chart-header">
-      <div class="chart-types">
-        <ion-button fill="clear" (click)="graficaBarra()">
-          <ion-icon name="bar-chart-outline"></ion-icon>
-        </ion-button>
-        <ion-button fill="clear" (click)="graficaLinea()">
-          <ion-icon name="trending-up-outline"></ion-icon>
-        </ion-button>
-        <ion-button fill="clear" (click)="graficaCirculo()">
-          <ion-icon name="pie-chart-outline"></ion-icon>
-        </ion-button>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="top-tag">Límite</div>
+        <div class="reserve-body">
+          <ion-icon name="wallet-outline"></ion-icon>
+          <span class="value">{{ datosMes?.limite_mensual }}<small>€</small></span>
+        </div>
       </div>
-      <div class="chart-filter">
-        <ion-segment (ionChange)="segmentChanged($event)" value="mensual" mode="ios">
-          <ion-segment-button value="mensual">
-            <ion-label>Mensual</ion-label>
-          </ion-segment-button>
-          <ion-segment-button value="diario">
-            <ion-label>Diario</ion-label>
-          </ion-segment-button>
-        </ion-segment>
+
+      <div class="v-divider"></div>
+
+      <div class="stat-item">
+        <div class="top-tag">Consumo</div>
+        <div class="reserve-body">
+          <ion-icon name="cash-outline"></ion-icon>
+          <span class="value" [ngClass]="{'danger': datosMes?.gasto_mensual > datosMes?.limite_mensual}">
+            {{ datosMes?.gasto_mensual?.toFixed(2) }}<small>€</small>
+          </span>
+        </div>
+      </div>
+
+      <div class="v-divider"></div>
+
+      <div class="stat-item">
+        <div class="top-tag">Disponible</div>
+        <div class="reserve-body">
+          <ion-icon name="card-outline"></ion-icon>
+          <span class="value" [ngClass]="{'danger': datosMes?.resto_mes < 0, 'success': datosMes?.resto_mes >= 0}">
+            {{ datosMes?.resto_mes?.toFixed(2) }}<small>€</small>
+          </span>
+        </div>
       </div>
     </div>
 
     <div [options]="options" class="main-chart" echarts></div>
   </div>
-
-  <!--<div class="cumulo-container" [ngClass]="reservaHistorica >= 0 ? 'pos' : 'neg'">
-    <div class="glitch-overlay"></div>
-    <div class="cumulo-content">
-      <div class="left-section">
-        <ion-icon [name]="reservaHistorica >= 0 ? 'trending-up-outline' : 'trending-down-outline'"></ion-icon>
-        <span class="label">Reserva Historica</span>
-      </div>
-      <div class="right-section">
-        <span class="value">{{reservaHistorica.toFixed(2)}}<small>€</small></span>
-      </div>
-    </div>
-    <div class="status-bar">
-      <div class="fill"></div>
-    </div>
-  </div>-->
 
   <br>
   <div class="pill-separator">
@@ -93,51 +75,58 @@
   </div>
   <br>
 
-  <ion-accordion-group class="custom-accordion">
-    <ion-accordion *ngFor="let gastos of listaGastos" [value]="gastos.nombre" class="category-accordion">
-
+  <ion-accordion-group class="custom-accordion" [value]="categoriaAbierta">
+    <ion-accordion *ngFor="let gastos of listaGastos; trackBy: trackByFn" [value]="gastos.nombre"
+      class="category-accordion">
       <ion-item slot="header" lines="none" class="category-header">
-
-        <div class="icon-frame">
-          <ion-icon [name]="iconoPorCategoria(gastos.nombre)"></ion-icon>
-        </div>
+        <div class="icon-frame"><ion-icon [name]="iconoPorCategoria(gastos.nombre)"></ion-icon></div>
         <ion-label>
-          <span class="cat-name">{{gastos.nombre}}</span>
+          <span class="cat-name">{{gastos.nombre}}</span><br>
           <span class="cat-count">{{gastos.lista.length}} transacciones</span>
         </ion-label>
-        <ion-note slot="end" class="cat-total">
-          {{ calcularTotalCategoria(gastos.lista) }}€
-        </ion-note>
+        <ion-note slot="end" class="cat-total">{{ calcularTotalCategoria(gastos.lista) }}€</ion-note>
       </ion-item>
+
       <div slot="content" class="accordion-content-wrapper">
+        <ion-item-sliding *ngFor="let datos of gastos.lista" class="frike-sliding">
+          <ion-item-options side="end">
+            <ion-item-option (click)="editarItem(datos)" class="btn-sliding btn-edit">
+              <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+            </ion-item-option>
+            <ion-item-option (click)="eliminarItem(datos)" class="btn-sliding btn-delete">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
 
-        <div class="payment-item" *ngFor="let datos of gastos.lista">
-          <div class="payment-indicator"></div>
+          <ion-item lines="none" class="item-native-vacio">
+            <div class="payment-item" (click)="datos.abierto = !datos.abierto">
+              <div class="payment-content">
 
-          <div class="payment-content">
-            <div class="info-block">
-              <span class="payment-name">{{datos.nombre}}</span>
-              <span class="payment-date">
-                <ion-icon name="time-outline"></ion-icon> {{datos.created_at}}
-              </span>
-            </div>
+                <div class="info-block">
+                  <span class="payment-name">{{datos.nombre}}</span>
+                  <span class="ver-comentario" *ngIf="datos.comentario">
+                    <ion-icon name="chevron-down-outline"></ion-icon> Detalles
+                  </span>
+                </div>
 
-            <div class="price-block">
-              <span class="payment-amount">{{datos.valor}}<small>€</small></span>
-              <div class="payment-actions">
-                <ion-button (click)="editarItem(datos)" fill="clear" class="btn-edit">
-                  <ion-icon name="create-outline"></ion-icon>
-                </ion-button>
-                <ion-button (click)="eliminarItem(datos)" fill="clear" class="btn-delete">
-                  <ion-icon name="trash-outline"></ion-icon>
-                </ion-button>
+                <div class="price-block">
+                  <span class="payment-amount">{{datos.valor}}€</span>
+                  <span class="payment-date">
+                    <ion-icon name="time-outline"></ion-icon>
+                    {{datos.created_at | date:'dd-MM-yyyy HH:mm':'UTC'}}
+                  </span>
+                </div>
+              </div>
+
+              <div class="comentario-ext" *ngIf="datos.comentario && datos.abierto">
+                <div class="divider-frike"></div>
+                <p class="texto-nota">{{ datos.comentario }}</p>
               </div>
             </div>
-          </div>
-        </div>
+          </ion-item>
 
+        </ion-item-sliding>
       </div>
     </ion-accordion>
-  </ion-accordion-group><br>
-
+  </ion-accordion-group>
 </ion-content>

@@ -9,16 +9,7 @@
           <ion-label>Registra tus consumos diarios</ion-label>
           <div class="line"></div>
         </div>
-      </div>
-    </div>
-
-
-    <div class="card-fondo-extra" *ngIf="idExtra">
-      <div class="fondo-content">
-        <div class="textos">
-          <p>Pagando con Extra:</p>
-          <h3>{{ nombreExtra }}</h3>
-        </div>
+        <p *ngIf="idExtra">Pagando con Extra:</p>
       </div>
     </div>
 
@@ -39,7 +30,7 @@
         <ion-item lines="none" class="input-item">
           <ion-icon name="pricetag-outline" slot="start"></ion-icon>
           <ion-label position="stacked">Categoría</ion-label>
-          <ion-select formControlName="tipo" interface="popover" placeholder="Selecciona categoría">
+          <ion-select formControlName="tipo" interface="action-sheet" placeholder="Selecciona categoría">
             <ion-select-option value="Restaurantes">🍴 Restaurantes</ion-select-option>
             <ion-select-option value="Comida"> 🛒 Comida</ion-select-option>
             <ion-select-option value="Gasolina"> ⛽ Gasolina</ion-select-option>
@@ -58,12 +49,41 @@
           <ion-label position="stacked">Nota Compra</ion-label>
           <ion-textarea formControlName="comentario" rows="3" placeholder="Articulos comprados"></ion-textarea>
         </ion-item>
+
+        <ion-item lines="none" class="input-item date-item">
+          <ion-icon name="calendar-outline" slot="start" class="date-icon"></ion-icon>
+          <div class="date-content">
+            <ion-label>FECHA Y HORA DEL GASTO</ion-label>
+            <div class="datetime-wrapper">
+              <ion-datetime-button datetime="date-picker"></ion-datetime-button>
+              <ion-datetime-button datetime="time-picker"></ion-datetime-button>
+            </div>
+          </div>
+
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="date-picker" presentation="date" [value]="fechaTemporal"
+                (ionChange)="cambiarFecha($event)" locale="es-ES">
+              </ion-datetime>
+            </ng-template>
+          </ion-modal>
+
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime id="time-picker" presentation="time" [value]="fechaTemporal"
+                (ionChange)="cambiarFecha($event)" locale="es-ES">
+              </ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </ion-item>
+
       </div>
-      
+
       <div class="button-section">
-        <ion-button type="button" expand="block" (click)="aniadirGasto()" class="btn-main">
-          <ion-icon slot="start" [name]="esEdicion ? 'save-outline' : 'add-circle-outline'"></ion-icon>
-          {{ textoBoton }}
+        <ion-button expand="block" (click)="aniadirGasto()" class="btn-main"
+          [disabled]="formularioGasto.invalid || cargando">
+          {{ idActual ? 'Actualizar' : 'Guardar' }}
+          <ion-spinner name="chase" *ngIf="cargando"></ion-spinner>
         </ion-button>
       </div>
     </form>
