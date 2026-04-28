@@ -44,7 +44,11 @@ import {
     chevronDownOutline,
     calendarOutline,
     chevronUpOutline,
-    hammerOutline
+    hammerOutline,
+    calculator,
+    trendingUp,
+    alertCircleOutline,
+    trophyOutline
 } from 'ionicons/icons';
 
 export const APP_ICONS = {
@@ -93,5 +97,9 @@ export const APP_ICONS = {
     'chevron-down-outline': chevronDownOutline,
     'calendar-outline': calendarOutline,
     'chevron-up-outline': chevronUpOutline,
-    'hammer-outline': hammerOutline
+    'hammer-outline': hammerOutline,
+    'calculator': calculator,
+    'trending-up': trendingUp,
+    'alert-circle-outline': alertCircleOutline,
+    'trophy-outline': trophyOutline
 };

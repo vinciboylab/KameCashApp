@@ -1,73 +1,243 @@
-.under-construction-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  padding: 30px;
-  text-align: center;
+.month-selector {
+  margin: 15px;
+  --background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  --padding-start: 15px;
+}
 
-  .icon-wrapper {
-    margin-bottom: 30px;
+.chart-container {
+  margin: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  min-height: 300px;
+  overflow: visible !important;
+  touch-action: none !important;
+}
 
-    .pulse-circle {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      background: rgba(var(--ion-color-primary-rgb), 0.1);
+.insight-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 15px;
+  margin: 15px;
+
+  .insight-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    
+    ion-icon { font-size: 1.5rem; }
+    p { margin: 0; color: rgba(255, 255, 255, 0.8); }
+  }
+}
+
+.selector-container{
+  padding: 20px;
+
+  .custom-selector{
+    --background: #1a365dd9;
+    --color: #a4b8da;                      // Texto en azul sólido
+    --border-color: #1a365dd9;               // Borde a juego
+    --border-style: solid;
+    --border-width: 1px;
+  }
+}
+
+/* MODAL SHEET PREMIUM */
+.sheet-modal {
+  --background: #121212b6; // Fondo más profundo
+  --border-radius: 32px 32px 0 0;
+
+  ion-toolbar {
+    --background: #1a365dd9;
+    --color: white;
+    padding: 8px 8px 0;
+    
+    ion-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    
+    ion-button {
+      --color: var(--ion-color-primary);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* EL CONTENEDOR DE LA LISTA */
+ion-list {
+  background: transparent !important;
+  padding: 8px 16px !important;
+}
+
+/* CADA TARJETA DE MES */
+.selectable-item {
+  --background: #222224 !important; // Gris oscuro refinado
+  --border-radius: 16px !important;
+  --padding-start: 12px !important;
+  --inner-padding-end: 12px !important;
+  height: 70px; // Altura fija para consistencia
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  // Forzar que el checkbox y su contenido usen todo el ancho disponible
+  ion-checkbox {
+    width: 100%;
+    --size: 22px;
+    --checkbox-background-checked: var(--ion-color-primary);
+    --border-radius: 50%;
+    margin: 0;
+
+    // Alineamos el contenido a la izquierda, justo después del check
+    &::part(container) {
+      margin-inline-end: 16px;
+    }
+
+    .mes-info {
       display: flex;
+      flex-direction: column;
       justify-content: center;
-      align-items: center;
-      border: 1px solid var(--ion-color-primary);
-      animation: pulse 2s infinite;
+      text-align: right; // Alineación a la izquierda obligatoria
 
-      ion-icon {
-        font-size: 40px;
-        color: var(--ion-color-primary);
+      .label-mes {
+        color: #ffffff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        margin-right: 6px;
+      }
+
+      .label-anio {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.85rem;
+        margin-top: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
       }
     }
   }
 
-  h1 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: white;
-    margin-bottom: 12px;
+  // Estado seleccionado
+  &.item-checkbox-checked {
+    --background: rgba(var(--ion-color-primary-rgb), 0.12) !important;
+    transform: scale(1.02); // Pequeño efecto de resalte
+  }
+}
+
+/* MANEJADOR DEL MODAL (LA RAYITA DE ARRIBA) */
+.sheet-modal::part(handle) {
+  background: rgba(255, 255, 255, 0.2);
+  width: 40px;
+  height: 4px;
+}
+
+.battle-container {
+  padding: 20px;
+  background: linear-gradient(145deg, rgba(56, 128, 255, 0.1) 0%, rgba(235, 68, 90, 0.1) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+
+  .battle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+
+    .mes-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .vs-circle {
+      background: #eb445a;
+      color: white;
+      font-weight: 900;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(235, 68, 90, 0.5);
+      font-style: italic;
+    }
+
+    .text-right { text-align: right; }
   }
 
-  p {
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.6);
-    line-height: 1.5;
-    max-width: 260px;
-    margin-bottom: 40px;
-  }
+  .battle-divider { border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0; }
 
-  .skeleton-loader {
-    width: 140px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 40px;
+  .battle-stats {
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
 
-    .progress-bar {
-      width: 50%;
-      height: 100%;
-      background: var(--ion-color-primary);
-      border-radius: 10px;
-      animation: slide 1.5s infinite ease-in-out;
+      .stat-label {
+        font-size: 0.7rem;
+        color: rgba(255,255,255,0.4);
+        letter-spacing: 1px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .stat-value {
+        width: 35%;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fff;
+        &:last-child { text-align: right; }
+      }
     }
   }
+
+  .winner-zone {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255,255,255,0.2);
+    p { font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 5px; }
+  }
 }
 
-@keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--ion-color-primary-rgb), 0.4); }
-  70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(var(--ion-color-primary-rgb), 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--ion-color-primary-rgb), 0); }
-}
+.winner-zone {
+  text-align: center;
+  margin-top: 25px;
+  padding: 20px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.1);
+  background: rgba(45, 211, 111, 0.05); // Un toque verde sutil
+  border-radius: 0 0 15px 15px;
 
-@keyframes slide {
-  0% { transform: translateX(-150%); }
-  100% { transform: translateX(250%); }
+  .winner-badge {
+    background: #ffc409;
+    color: #000;
+    display: inline-block;
+    padding: 8px 22px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .winner-name {
+    color: #2dd36f; // Verde de victoria
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin: 0;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(45, 211, 111, 0.3);
+  }
+
+  .winner-sub {
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 3px;
+    margin-top: 5px;
+  }
 }

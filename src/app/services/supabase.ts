@@ -95,7 +95,7 @@ export class Supabase {
       created_at: nuevoGasto.created_at,
       updated_at: nuevoGasto.created_at
     };
-    
+
     return await this.supabase
       .from('gastos')
       .upsert(dataToSave)
@@ -125,7 +125,7 @@ export class Supabase {
   // ----------------------------------- CREAR TARJETA EXTRA ---------------------------------
   async crearExtra(extra: any) {
     // 1. Limpiamos y validamos los datos antes de enviar
-    
+
     const dataToSave = {
       ...(extra.id && { id: extra.id }),
       nombre: extra.nombre,
@@ -241,6 +241,7 @@ export class Supabase {
     }
   }
 
+  // -------------------------------- OBTENER DATOS DEL MES ---------------------------
   async obtenerDatosMes(mesAnio: string) {
     try {
       // Usamos .rpc() para llamar a funciones de base de datos
@@ -260,6 +261,7 @@ export class Supabase {
     }
   }
 
+  // ----------------------------- OBTENER DATOS EXTRAORDINARIO -----------------------
   async obtenerDatosExtraordinarios(categoria: string) {
     try {
       const { data, error } = await this.supabase.rpc('obtener_datos_extraordinarios', { p_categoria: categoria });
@@ -276,7 +278,7 @@ export class Supabase {
     }
   }
 
-  // Eliminar un gasto
+  // ------------------------------------ ELIMINAR GASTO -------------------------------
   async eliminarGasto(id: number) {
     return await this.supabase
       .from('gastos')
@@ -284,11 +286,55 @@ export class Supabase {
       .eq('id', id);
   }
 
-  // Editar un gasto:
+  // ----------------------------------- ACTUALIZAR GASTO ------------------------------
   async actualizarGasto(id: string, nuevosDatos: any) {
     return await this.supabase
       .from('gastos')
       .update(nuevosDatos)
       .eq('id', id);
+  }
+
+  // ----------------------------- OBTENER COMPARATIVAS DE MESES ------------------------
+  async obtenerComparativaMeses(mesesSeleccionados: string[]) {
+    try {
+      const { data, error } = await this.supabase
+        .rpc('obtener_comparativa_meses', {
+          meses_lista: mesesSeleccionados
+        });
+
+      if (error) {
+        console.error('Error en RPC obtener_comparativa_meses:', error);
+        return null;
+      }
+
+      return data;
+    } catch (err) {
+      console.error('Error inesperado:', err);
+      return null;
+    }
+  }
+
+  // ------------------------------- OBTENER MESES DISPONIBLES---------------------------
+  async obtenerMesesDisponibles() {
+    const { data, error } = await this.supabase.rpc('obtener_meses_disponibles');
+    if (error) {
+      console.error('Error al obtener meses:', error);
+      return [];
+    }
+    return data;
+  }
+
+  // ------------------------------- OBTENER BAATALLA POR MESES ---------------------------
+  async obtenerBatallaMeses(meses: string[]) {
+    const { data, error } = await this.supabase
+      .rpc('obtener_batalla_meses', {
+        meses_lista: meses
+      });
+
+    if (error) {
+      console.error('Error en la batalla de meses:', error);
+      return [];
+    }
+    return data;
   }
 }

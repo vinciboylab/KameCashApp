@@ -1,17 +1,99 @@
-<ion-content [fullscreen]="true">
-  <div class="under-construction-container">
-    <div class="icon-wrapper">
-      <div class="pulse-circle">
-        <ion-icon name="hammer-outline"></ion-icon>
+<ion-content class="ion-padding-top modal-content">
+
+  <br>
+  <div class="pill-separator">
+    <span class="pill-text">Comparativa Mensual</span>
+  </div>
+
+  <div class="selector-container">
+    <ion-button id="open-months-modal" expand="block" shape="round" class="custom-selector">
+      <ion-icon name="calendar-outline" slot="start"></ion-icon>
+      {{ mesesSeleccionados.length > 0 ? mesesSeleccionados.length + ' meses elegidos' : 'Comparar meses' }}
+      <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
+    </ion-button>
+  </div>
+
+  <ion-modal #miModal trigger="open-months-modal" [initialBreakpoint]="0.5" [breakpoints]="[0, 0.5, 0.8]"
+    handleBehavior="cycle" class="sheet-modal">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar>
+          <ion-title>Seleccionar Períodos</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarYActualizar()" strong="true">Hecho</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding-top">
+        <ion-list lines="none">
+          <ion-item *ngFor="let mes of listaMesesDisponibles" class="selectable-item">
+            <ion-checkbox [(ngModel)]="mes.seleccionado" labelPlacement="end" justify="space-between">
+              <div class="mes-info">
+                <span class="label-mes">{{ mes.etiqueta.split(' ')[0] }}</span>
+                <span class="label-anio">{{ mes.etiqueta.split(' ')[1] }}</span>
+              </div>
+            </ion-checkbox>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <div class="chart-container" *ngIf="hayDatos">
+    <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
+      [yaxis]="chartOptions.yaxis" [stroke]="chartOptions.stroke" [colors]="chartOptions.colors"
+      [tooltip]="chartOptions.tooltip" [grid]="chartOptions.grid" [legend]="chartOptions.legend">
+    </apx-chart>
+  </div>
+
+  <div class="insight-card battle-container" *ngIf="statsBatalla.length >= 2">
+    <div class="battle-header">
+      <div class="player-zone">
+        <h2 class="mes-title">{{ statsBatalla[0].mes_nombre }}</h2>
+      </div>
+      <div class="vs-circle">VS</div>
+      <div class="player-zone text-right">
+        <h2 class="mes-title">{{ statsBatalla[1].mes_nombre }}</h2>
       </div>
     </div>
 
-    <h1>Sección en obras</h1>
-    <p>Estamos trabajando en unas buenas estadisticas para que tengas el control de todo en todo momento.</p>
+    <div class="battle-stats">
+      <div class="stat-row">
+        <div class="stat-value">{{ statsBatalla[0].gasto_total | number:'1.0-0' }}€</div>
+        <div class="stat-label">GASTO TOTAL</div>
+        <div class="stat-value">{{ statsBatalla[1].gasto_total | number:'1.0-0' }}€</div>
+      </div>
 
-    <div class="skeleton-loader">
-      <div class="progress-bar"></div>
+      <div class="stat-row">
+        <div class="stat-value">{{ statsBatalla[0].top_categoria }}</div>
+        <div class="stat-label">ESPECIALIDAD</div>
+        <div class="stat-value">{{ statsBatalla[1].top_categoria }}</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-value">{{ statsBatalla[0].dominancia }}%</div>
+        <div class="stat-label">DOMINANCIÓN</div>
+        <div class="stat-value">{{ statsBatalla[1].dominancia }}%</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-value">{{ statsBatalla[0].agilidad }}</div>
+        <div class="stat-label">NUM GASTOS</div>
+        <div class="stat-value">{{ statsBatalla[1].agilidad }}</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-value">{{ statsBatalla[0].ticket_maximo | number:'1.0-0' }}€</div>
+        <div class="stat-label">MAYOR GASTO</div>
+        <div class="stat-value">{{ statsBatalla[1].ticket_maximo | number:'1.0-0' }}€</div>
+      </div>
+
+      <div class="winner-zone">
+        <div class="winner-badge">GANADOR</div>
+        <h2 class="winner-name">{{ statsBatalla[0].ganador_nombre }}</h2>
+        <p class="winner-sub">MAESTRO DEL AHORRO</p>
+      </div>
     </div>
-
   </div>
 </ion-content>
